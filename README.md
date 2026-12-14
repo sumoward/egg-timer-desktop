@@ -13,7 +13,7 @@ Get the installer for your system from [GitHub Releases](https://github.com/sumo
 | System | Install and run |
 | --- | --- |
 | **Windows 10 or 11, x64** | Run the `-setup.exe` installer. Then open **Egg, exactly** from Start. This unsigned build may trigger SmartScreen. If you trust the download and your system permits it, choose **More info → Run anyway**. The installer uses Microsoft Edge WebView2 and can fetch it if it’s missing. |
-| **macOS, Apple silicon or Intel** | Open the universal `.dmg`, drag **Egg, exactly** into Applications, then open it there. The app is not notarized. If Gatekeeper blocks it and you trust the download, first attempt to open the app, then use **System Settings → Privacy & Security → Open Anyway** if macOS offers it. |
+| **macOS 12.3 or later, Apple silicon or Intel** | Open the universal `.dmg`, drag **Egg, exactly** into Applications, then open it there. The app is not notarized. If Gatekeeper blocks it and you trust the download, first attempt to open the app, then use **System Settings → Privacy & Security → Open Anyway** if macOS offers it. |
 | **Linux, x64** | On Ubuntu/Debian, open your downloads folder in a terminal and run `sudo apt install "./YOUR-FILE.deb"` (substitute the downloaded filename). Then open **Egg, exactly** from the app menu. Or make the portable `.AppImage` executable with `chmod +x "./YOUR-FILE.AppImage"`, then double-click it or run it from the terminal. AppImage may require FUSE 2 support (for example `libfuse2` on Ubuntu 22.04 or `libfuse2t64` on 24.04). |
 
 ## Cook
