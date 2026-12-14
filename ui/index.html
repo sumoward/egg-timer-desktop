@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>egg, exactly.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand"><span class="brand-egg" aria-hidden="true"></span>egg, exactly<span class="brand-dot">.</span></div>
+      <span class="eyebrow desktop">DESKTOP EDITION</span>
+    </header>
+    <main class="kitchen">
+      <section class="recipe" aria-labelledby="heading">
+        <p class="eyebrow intro"><span aria-hidden="true">✳</span> A LITTLE TIMER. A BETTER BREAKFAST.</p>
+        <h1 id="heading">Your eggs.<br><em>Just right.</em></h1>
+        <p class="lede">However you like your yolk,<br> we’ll take care of the timing.</p>
+        <h2 class="section-label">How do you like them?</h2>
+        <div class="presets" role="group" aria-label="Egg doneness">
+          <button class="preset selected" data-preset="soft" aria-pressed="true"><span class="egg-cut soft" aria-hidden="true"><span></span></span><strong>Soft</strong><span class="texture">Runny &amp; golden</span><span class="minutes">6 <small>min</small></span><span class="selection" aria-hidden="true">✓</span></button>
+          <button class="preset" data-preset="medium" aria-pressed="false"><span class="egg-cut medium" aria-hidden="true"><span></span></span><strong>Medium</strong><span class="texture">A jammy centre</span><span class="minutes">8 <small>min</small></span><span class="selection" aria-hidden="true">✓</span></button>
+          <button class="preset" data-preset="hard" aria-pressed="false"><span class="egg-cut hard" aria-hidden="true"><span></span></span><strong>Hard</strong><span class="texture">Firm all the way</span><span class="minutes">11 <small>min</small></span><span class="selection" aria-hidden="true">✓</span></button>
+        </div>
+        <p class="preset-help" id="preset-help">Pick your perfect yolk. We’ll do the rest.</p>
+        <p class="method"><span aria-hidden="true">↳</span> <span>Made for <strong>large, fridge-cold eggs</strong>, lowered into <strong>boiling water</strong>. Keep a gentle boil.</span></p>
+      </section>
+
+      <section class="timer-card" id="timer" aria-label="Egg timer">
+        <div class="timer-top"><span class="eyebrow" id="phase-label">THE BOIL</span><span class="timer-state" id="state-label">Ready when you are</span></div>
+        <div class="timer-face">
+          <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><circle class="ring-track" cx="150" cy="150" r="139"/><circle class="ring-progress" id="progress" cx="150" cy="150" r="139" pathLength="100"/></svg>
+          <div class="face-content">
+            <span class="little-egg" aria-hidden="true"><span></span></span>
+            <span class="timer-caption" id="timer-caption">Soft &amp; golden</span>
+            <div class="digits" id="countdown" role="timer" aria-label="6 minutes remaining">06:00</div>
+            <span class="face-note" id="face-note">A little patience. A perfect yolk.</span>
+          </div>
+        </div>
+        <div class="completion" id="completion" role="alert" hidden><strong id="completion-title"></strong><p id="completion-copy"></p></div>
+        <div class="controls">
+          <button class="primary" id="primary">Start cooking</button>
+          <button class="secondary" id="reset" hidden>Reset timer</button>
+          <button class="secondary" id="sound-retry" hidden>Enable alarm sound</button>
+        </div>
+        <p class="start-hint" id="start-hint">Start when your eggs go into the water.</p>
+        <div class="timer-bottom">
+          <p>Keep the app open, the device awake, and the volume on for an on-time alarm.</p>
+          <button class="sound-test" id="sound-test">Test sound <span aria-hidden="true">♪</span></button>
+        </div>
+        <p class="warning" id="storage-warning" role="status" hidden>Storage is unavailable. Your timer can’t survive closing the app.</p>
+        <p class="warning" id="sound-warning" role="status" hidden>Couldn’t play the bell. Check your sound settings.</p>
+      </section>
+    </main>
+    <footer>Small app. Very good eggs.</footer>
+  </div>
+</body>
+</html>
