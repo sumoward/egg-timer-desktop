@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Listen for the native alarm in the local timer window.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

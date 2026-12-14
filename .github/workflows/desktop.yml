@@ -1,0 +1,79 @@
+name: Desktop installers
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Linux-x64
+            runner: ubuntu-22.04
+            bundles: deb,appimage
+            assets: |
+              src-tauri/target/release/bundle/deb/*.deb
+              src-tauri/target/release/bundle/appimage/*.AppImage
+          - platform: macOS-universal
+            runner: macos-latest
+            bundles: dmg
+            target: --target universal-apple-darwin
+            assets: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          - platform: Windows-x64
+            runner: windows-latest
+            bundles: nsis
+            assets: src-tauri/target/release/bundle/nsis/*.exe
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - run: npm ci
+      - run: npm test
+      - run: npm run tauri -- build --bundles ${{ matrix.bundles }} ${{ matrix.target }} --ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Egg-exactly-${{ matrix.platform }}
+          path: ${{ matrix.assets }}
+          if-no-files-found: error
+
+  release:
+    name: Publish tagged installers
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: installers
+          merge-multiple: true
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            find installers -type f -exec gh release upload "$TAG" --clobber {} +
+          else
+            find installers -type f -exec gh release create "$TAG" --verify-tag --generate-notes {} +
+          fi
