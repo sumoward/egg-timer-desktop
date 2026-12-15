@@ -56,3 +56,11 @@ Find the installers under `src-tauri/target/` in the corresponding `release/bund
 ## Credits
 
 The deadline timer, bell, app icon and cream, terracotta and yolk-gold design come from the [web app](https://github.com/sumoward/egg-timer-web) and [Chrome extension](https://github.com/sumoward/egg-timer-chrome). DM Sans and Libre Caslon Display are bundled with their licenses in `ui/assets/`. The app is [MIT licensed](LICENSE).
+
+## Documentation
+
+- [Wiki](https://github.com/sumoward/egg-timer-desktop/wiki) — project notes and AI lessons learned. In-repo seed pages are under [`wiki/`](wiki/Home.md) until published to the GitHub wiki.
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- Licence: MIT — see [`LICENSE`](LICENSE).
