@@ -1,14 +1,13 @@
-# egg-timer-desktop — Wiki
+# Egg, exactly — Desktop
 
-Welcome to the wiki for **egg-timer-desktop**.
-
-Egg, exactly desktop app (Tauri): soft, medium and hard-boiled egg timer for Windows, macOS and Linux.
-
-- **Repository**: [sumoward/egg-timer-desktop](https://github.com/sumoward/egg-timer-desktop)
-- **Licence**: MIT — see [LICENSE](../LICENSE) in the repository (once this seed is published to the GitHub wiki, use the repository link above).
+A small offline Tauri timer for Linux, macOS and Windows. One countdown at a time, with a looping in-app bell and best-effort native notifications.
 
 ## Pages
 
-- [AI Lessons Learned](AI-Lessons-Learned.md) — placeholder for lessons from building this with AI coding tools
+- [Setup and Build](https://github.com/sumoward/egg-timer-desktop/wiki/Setup-and-Build) — Install prerequisites and build from source.
+- [Topics and Structure](https://github.com/sumoward/egg-timer-desktop/wiki/Topics-and-Structure) — Find the main files and how they work together.
+- [Usage](https://github.com/sumoward/egg-timer-desktop/wiki/Usage) — Run the timer and start the ice bath.
+- [Testing](https://github.com/sumoward/egg-timer-desktop/wiki/Testing) — See automated checks and manual verification limits.
+- [AI Lessons Learned](https://github.com/sumoward/egg-timer-desktop/wiki/AI-Lessons-Learned) — Read what CI, review and platform tests taught the agent.
 
-> This page is an in-repo seed under `wiki/`; it still needs to be published to the GitHub wiki.
+[Source repository](https://github.com/sumoward/egg-timer-desktop)
